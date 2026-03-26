@@ -1,5 +1,8 @@
-turma = []
+#Sistema de Gestão de Notas
+#Aluno: Kaylan
+#Disciplina: Algoritmos e Programação
 
+turma = []
 
 while True :
     print("-- Sistema de Notas")
@@ -29,6 +32,7 @@ while True :
             if aluno["nome"] == nome:
 
                 encontrado = True
+                break
 
         if encontrado:
 
