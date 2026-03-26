@@ -1,5 +1,6 @@
 turma = []
 
+
 while True :
     print("-- Sistema de Notas")
     print("1 - Adicionar Novo Aluno")
@@ -164,30 +165,23 @@ while True :
             print("Aluno não registrado!!")   
 
     elif option == 5:
-        
-        nome_aluno = input("Nome do aluno: ").strip().title()
-        
-        encontrado = False
-        
-        for aluno in turma:
-            
-            if aluno["nome"] == nome_aluno:
-                
-                encontrado = True
-                
-                if len(aluno["notas"]) == 0:
-                    print("Aluno sem notas registradas!!")
-                else:
-                    maior = max(aluno["notas"])
-                    menor = min(aluno["notas"])
-                    
-                    print(f"Maior nota: {maior}")
-                    print(f"Menor nota: {menor}")
-                
-                break
+        if len(turma) == 0:
+            print("Nenhum aluno registrado !!")
+        else:
+            turma_notas = []
 
-        if not encontrado:
-            print("Aluno não registrado!!")
+            for aluno in turma:
+                for nota in aluno["notas"]:
+                    turma_notas.append(nota)
+            if len(turma_notas) == 0:
+                print("Nenhuma nota registrada na turma!!")
+            else:
+                maior = max(turma_notas)
+                menor = min(turma_notas)
+
+                print(f"Maior nota da turma foi: {maior} e a menor foi: {menor}")
+
+        
 
     elif option == 6:
 
